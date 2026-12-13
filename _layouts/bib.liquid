@@ -1,7 +1,7 @@
 ---
 ---
 {% assign publication_category = entry | publication_category %}
-<div class="row" data-publication-category="{{ publication_category }}">
+<div class="row" data-publication-category="{{ publication_category }}" data-publication-year="{{ entry.year }}">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}

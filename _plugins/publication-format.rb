@@ -3,7 +3,7 @@ require 'nokogiri'
 
 module Jekyll
   module PublicationFormat
-    CATEGORIES = %w[Conferences Journals Workshops Preprints].freeze
+    CATEGORIES = %w[Preprints Conferences Journals Workshops].freeze
     CONFERENCE_NAMES = {
       'NeurIPS' => /\b(?:NeurIPS|NIPS|(?:Advances in )?Neural Information Processing Systems)\b/i,
       'ICML' => /\b(?:ICML|International Conference on Machine Learning)\b/i,
@@ -63,8 +63,12 @@ module Jekyll
         items = entries[category]
         next if items.nil? || items.empty?
 
-        "<h2 class=\"bibliography publication-category\">#{category}</h2>" \
-          "<ol class=\"bibliography\">#{items.map(&:to_html).join}</ol>"
+        years = items.group_by { |item| item.at_css('[data-publication-year]')&.[]('data-publication-year').to_s }
+        year_sections = years.keys.sort_by { |year| -year.to_i }.map do |year|
+          heading = year.empty? ? '' : "<h3 class=\"bibliography-year\">#{CGI.escapeHTML(year)}</h3>"
+          "#{heading}<ol class=\"bibliography\">#{years[year].map(&:to_html).join}</ol>"
+        end
+        "<h2 class=\"bibliography publication-category\">#{category}</h2>#{year_sections.join}"
       end.compact.join("\n")
     end
   end

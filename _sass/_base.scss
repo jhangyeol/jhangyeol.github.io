@@ -751,6 +751,13 @@ footer.sticky-bottom {
     font-size: 1.5rem;
   }
 
+  h3.bibliography-year {
+    color: var(--global-divider-color);
+    text-align: right;
+    font-size: 1.25rem;
+    margin: 1rem 0 0.5rem;
+  }
+
   .conference-venue {
     font-style: normal;
     font-weight: 700;
