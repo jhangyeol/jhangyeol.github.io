@@ -751,8 +751,24 @@ footer.sticky-bottom {
     font-size: 1.5rem;
   }
 
+  .more-publications {
+    text-align: right;
+    margin-top: 0.5rem;
+
+    a.btn {
+      color: var(--global-text-color);
+      border: 1px solid var(--global-text-color);
+      padding: 0.25rem 1rem;
+
+      &:hover {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+    }
+  }
+
   h3.bibliography-year {
-    color: var(--global-divider-color);
+    color: var(--global-text-color);
     text-align: right;
     font-size: 1.25rem;
     margin: 1rem 0 0.5rem;

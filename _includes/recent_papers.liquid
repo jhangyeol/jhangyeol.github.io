@@ -1,0 +1,11 @@
+{% assign recent_papers_limit = 5 %}
+{% capture publication_count %}{% bibliography_count %}{% endcapture %}
+{% assign publication_count = publication_count | strip | plus: 0 %}
+<div class="publications">
+  {% bibliography --group_by none --max 5 %}
+  {% if publication_count > recent_papers_limit %}
+    <div class="more-publications">
+      <a href="{{ '/publications/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">more publications</a>
+    </div>
+  {% endif %}
+</div>

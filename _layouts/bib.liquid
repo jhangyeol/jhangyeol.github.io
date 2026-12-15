@@ -59,6 +59,18 @@
         {% assign author_array_limit = site.max_author_limit %}
       {% endif %}
 
+      {% comment %} Never hide the site owner behind "N more authors": extend the visible list up to their name. {% endcomment %}
+      {%- for author in entry.author_array -%}
+        {%- assign author_first_name = author.first | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {% if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author_first_name %}
+          {% if forloop.index > author_array_limit %}
+            {% assign author_array_limit = forloop.index %}
+          {% endif %}
+          {% break %}
+        {% endif %}
+      {%- endfor -%}
+
       {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
         {%- assign author_first_name = author.first | regex_replace: '[*∗†‡§¶‖&^]', '' -%}

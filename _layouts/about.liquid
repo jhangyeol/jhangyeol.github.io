@@ -56,12 +56,12 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
+    <!-- Recent papers -->
+    {% if page.recent_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">recent publications</a>
       </h2>
-      {% include selected_papers.liquid %}
+      {% include recent_papers.liquid %}
     {% endif %}
 
     <!-- Social -->
